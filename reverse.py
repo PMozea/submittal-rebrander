@@ -23,7 +23,8 @@ FAMILY = {"OABG": ("B", "OAB5"), "OAKG": ("N", "OAN5")}
 INV_AIRFLOW = {"C": "A", "D": "B", "E": "C", "F": "D", "A": "E", "B": "F",
                "G": "G", "L": "H"}
 INV_VOLTAGE = {"1": "3", "2": "3", "3": "4", "4": "5"}   # rev5 lumps 208-230
-INV_COIL = {"0": "0", "B": "A", "C": "B", "D": "D", "E": "E", "F": "F"}
+INV_COIL = {"0": "0", "B": "A", "C": "B", "D": "D", "E": "E", "F": "F",
+            "J": "F"}   # 6-row Cooney glycol/CHW: what every rev5 d11 = F is
 INV_REHEAT = {"0": "0", "A": "1", "B": "2"}
 INV_REFRIG = {"0": "0", "1": "A", "2": "B", "3": "C", "4": "D",
               "G": "G", "H": "H", "J": "J"}
@@ -275,6 +276,13 @@ def reverse(model):
         out["logic"].append(
             "digit 27 = C (Direct Drive w/VFD, NO PE Damper) - indoor WSHP with "
             "no exhaust damper")
+    # Barometric relief dampers with no exhaust motor: rev5 has its own code
+    # for it (OAN 8, OAB 9), distinct from "No Powered Exhaust".
+    if d27 is None and g(25) == "0" and damper == "barometric":
+        for code, vals in (BOOKS[book].get((27,)) or ("", {}))[1].items():
+            if "no pfm" in vals[0].lower():
+                d27 = code
+                break
     for code, vals in ((BOOKS[book].get((27,)) or ("", {}))[1].items()
                        if d27 is None else []):
         t = vals[0].lower()

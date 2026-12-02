@@ -252,3 +252,42 @@ occurrences) and the `"NF"` test becomes cabinet-independent (6,304).
 Unfixed in that sheet, flagged not changed: its B/G wheel branch maps `K → AE`,
 but OAB d28 `K` is a 140.6 wheel = 14" 60% width = **`AD`**; `AE` is 16".
 Neighbouring `J → AB` and `L → AS` are both correct.
+
+---
+
+## 6. rev5 `d11 = F` and `d27` "NO PFM" — from the BOM-tool comparison (2026-12-02)
+
+The Model Number Verification Tracker ran 97 rev5 numbers through this tool and
+through the Kinetic BOM tool. On two rev5 digits the BOM tool was right.
+
+### rev5 `d11 = F` (Glycol/Chilled Water Coil) → hybrid `d11 = J`
+
+Was `F` (4-row) with a CHECK, because the hybrid book splits glycol coils four
+ways. Every rev5 glycol/CHW coil KCC built is 6-row with Cooney Freeze Block, so
+there is one target: **`J`**, no CHECK.
+
+- **`mapping.py`**: `COIL["F"]` is `("J", "ok")`.
+- **`convert.py`**: the note on d11 says why it is J.
+- **`reverse.py`**: hybrid `J` → rev5 `F`, so the number still round-trips.
+
+`OAND420E4-F000G0LW-J5A00000006000B00000` →
+`OAKG035A3-J000GGA00-…` (was `…-F000GGA00-…`).
+
+### rev5 `d27` "Barometric Relief Dampers (NO PFM)" → hybrid `d26 = 0`
+
+OAN `d27 = 8` and OAB `d27 = 9` are dampers with no powered-exhaust motor. No
+entry in `MOTOR_TYPE` matched that description, so d26 fell through to `X`
+(Special Motor Option) with a CHECK. It is now **`0`** (No Powered Exhaust);
+d39 was already `C` (Barometric Relief Dampers).
+
+- **`mapping.py`**: `MOTOR_TYPE` gains `("no pfm", "0", "ok")`.
+- **`convert.py`**: if d27 says no motor but rev5 d28 / d29 still name a wheel
+  or motor HP, d26 is `0` with a CHECK that says so.
+- **`reverse.py`**: hybrid d25 = 0 with d39 = C → rev5 d27 = 8 (OAN) / 9 (OAB).
+  It used to come back as `0` (No Powered Exhaust) and lose the dampers.
+
+`OAND420A4-D1B4G0JR-C3E00008006000B00002` →
+`OAKG035C3-DAB1GHG00-L1AJ00000-00A00001C-…` (d26 was `X`).
+
+Checked on the tracker's 171 rev5 numbers plus three edge cases, before and
+after: only the two d11 = F numbers and the one d27 = 8 number change.

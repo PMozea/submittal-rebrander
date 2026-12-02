@@ -139,7 +139,12 @@ def convert_rev5(model, text=""):
         why += "  <-- single phase; KCC does not build these. Verify input."
     put((9,), c, n, why)
 
-    c, n = M.COIL.get(g(11), ("0", "CHECK"));   put((11,), c, n, desc(book, (11,), g(11)))
+    c, n = M.COIL.get(g(11), ("0", "CHECK"))
+    why11 = desc(book, (11,), g(11))
+    if g(11) == "F":
+        why11 = (why11 or "Glycol/Chilled Water Coil") + \
+            "  -> 6-Row w/ Cooney Freeze Block (every rev5 glycol/CHW coil is)"
+    put((11,), c, n, why11)
     c, n = M.REHEAT.get(g(12), ("0", "CHECK")); put((12,), c, n, desc(book, (12,), g(12)))
     (c13, c45), n = M.COMPRESSOR.get(g(13), (("0", "0"), "CHECK"))
     put((13,), c13, n, desc(book, (13,), g(13)))
@@ -276,7 +281,14 @@ def convert_rev5(model, text=""):
         put((26,), c26, n26, why26)
     else:
         c26, n26 = motor_type(pmt)
-        put((26,), c26, n26, pmt if pmt else desc_miss(book, (27,), g(27)))
+        why26 = pmt if pmt else desc_miss(book, (27,), g(27))
+        # "(NO PFM)" says there is no exhaust motor; a wheel or HP on the same
+        # number contradicts it, so say so rather than pick a side silently.
+        if "no pfm" in (pmt or "").lower() and (g(28) != "0" or g(29) != "0"):
+            n26 = "CHECK"
+            why26 += (f"  - d27 says no exhaust motor, but rev5 d28={g(28)} / "
+                      f"d29={g(29)} name a wheel / motor HP")
+        put((26,), c26, n26, why26)
         d39 = "0"
         for key, code in M.EXHAUST_DAMPER:
             if key in (pmt or "").lower():

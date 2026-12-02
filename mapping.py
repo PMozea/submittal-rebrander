@@ -43,7 +43,9 @@ COIL = {  # rev5 d11 -> hybrid d11
     "0": ("0", "ok"), "A": ("B", "ok"), "B": ("C", "ok"),
     "C": ("C", "note"),          # 4-row interlaced -> DX 4-Row
     "D": ("D", "ok"), "E": ("E", "ok"),
-    "F": ("F", "CHECK"),         # Glycol/CHW -> hybrid splits 4-row (F) / 6-row (G)
+    # Every rev5 glycol/chilled-water coil KCC built is 6-row with Cooney
+    # Freeze Block, so the one rev5 code has a single hybrid target (KCC, 11/2).
+    "F": ("J", "ok"),
     "G": ("X", "CHECK"),         # DX 4-Row w/ MSP: hybrid K-P are Future use
 }
 
@@ -113,6 +115,10 @@ KIND_TO_HEATCOL = {"IF": 0, "ESTG": 1, "ESCR": 1, "HW": 2,
 
 # rev5 motor-type description -> hybrid d22 / d26  (ODP is the default family)
 MOTOR_TYPE = [
+    # rev5 d27 "Barometric Relief Dampers (NO PFM)" (OAN 8, OAB 9): dampers
+    # only, no powered-exhaust motor. Without this line nothing below matches
+    # and the motor type fell through to X.
+    ("no pfm",                     "0", "ok"),
     ("shaft grounding",            "3", "ok"),
     ("vfd by others",              "2", "ok"),
     ("ecm",                        "9", "ok"),

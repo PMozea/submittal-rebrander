@@ -1,0 +1,26 @@
+P&D ENGINEERING TOOL - update 14 (2026-12-02)
+
+Upload these four files to the repo PMozea/submittal-rebrander (branch main),
+replacing the ones there:
+
+    mapping.py
+    convert.py
+    reverse.py
+    CHANGES.md
+
+GitHub: Add file > Upload files > drag the four files in > Commit changes.
+Streamlit redeploys on its own; if it doesn't, Manage app > Reboot.
+Do not upload this text file.
+
+What changed (details in CHANGES.md, section 6):
+  - rev5 d11 = F (glycol / chilled water coil) now converts to hybrid d11 = J
+    (6-row with Cooney Freeze Block). It was F.
+  - rev5 d27 "Barometric Relief Dampers (NO PFM)" (OAN 8, OAB 9) now converts
+    to hybrid d26 = 0 (no powered exhaust). It was X.
+  - 69-to-39 mode reverses both.
+
+Quick check after it redeploys (Model numbers only, 39 to 69):
+    OAND420E4-F000G0LW-J5A00000006000B00000
+      -> OAKG035A3-J000GGA00-S1BG00000-00A000010-A00000000-A00000000-00AM00000
+    OAND420A4-D1B4G0JR-C3E00008006000B00002
+      -> OAKG035C3-DAB1GHG00-L1AJ00000-00A00001C-A00C00000-A00000200-00AM00000
