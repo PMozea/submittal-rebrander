@@ -18,6 +18,8 @@ What changed (details in CHANGES.md, section 6):
   - rev5 d27 "Barometric Relief Dampers (NO PFM)" (OAN 8, OAB 9) now converts
     to hybrid d26 = 0 (no powered exhaust). It was X.
   - 69-to-39 mode reverses both.
+  - 69-to-39 mode: a unit with no controls (hybrid d31 = 0) now comes back
+    with rev5 d25-26 = 00. It was XX.
 
 Quick check after it redeploys (Model numbers only, 39 to 69):
     OAND420E4-F000G0LW-J5A00000006000B00000

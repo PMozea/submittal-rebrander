@@ -306,7 +306,12 @@ def reverse(model):
     proto = "bacnet" if g(32) == "4" else ""
     disp = "display" if g(53) == "1" else ""
     best = None
-    for code, vals in (BOOKS[book].get((25, 26)) or ("", {}))[1].items():
+    # hybrid d31 = 0 (No Controls) is rev5 "00" Non DDC - Electromechanical.
+    # It has no entry in `want`, so it used to fall through to XX.
+    if g(31) == "0":
+        best = "00"
+    for code, vals in ((BOOKS[book].get((25, 26)) or ("", {}))[1].items()
+                       if best is None else []):
         t = vals[0].lower()
         if want and want in t and (not proto or proto in t) \
            and (("w/ display" in t or "w/display" in t) == bool(disp)):

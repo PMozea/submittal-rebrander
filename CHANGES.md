@@ -291,3 +291,11 @@ d39 was already `C` (Barometric Relief Dampers).
 
 Checked on the tracker's 171 rev5 numbers plus three edge cases, before and
 after: only the two d11 = F numbers and the one d27 = 8 number change.
+
+### 69-to-39: hybrid `d31 = 0` → rev5 `d25-26 = 00`
+
+A hybrid number with no controls (d31 = 0) came back with `XX` (Control Special)
+at rev5 d25-26 and a "could not rebuild rev5 controls" flag. The reverse lookup
+only knew d31 = 1 to 8. **`reverse.py`** now returns `00` (Non DDC -
+Electromechanical), which is what the forward conversion turns into d31 = 0.
+The 39-to-69 direction was never affected.
